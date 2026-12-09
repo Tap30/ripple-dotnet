@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+# IDE and OS
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
+
+# Tooling
+.semrel/
+.version
+.version-unreleased
+.generated-go-semantic-release-changelog.md
+coverage*.xml
+coverage*.json
+*.log
+.env*
