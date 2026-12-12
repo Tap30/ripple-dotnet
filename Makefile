@@ -55,8 +55,14 @@ playground-smoke:
 
 audit:
 	@echo "Checking packages for known vulnerabilities..."
-	@out="$$($(DOTNET) list $(SLN) package --vulnerable --include-transitive 2>&1)"; echo "$$out"; \
-	if echo "$$out" | grep -q "has the following vulnerable packages"; then echo "Vulnerable packages found"; exit 1; fi
+	@out="$$(mktemp)"; trap 'rm -f "$$out"' EXIT; \
+	if ! $(DOTNET) list $(SLN) package --vulnerable --include-transitive >"$$out" 2>&1; then \
+		cat "$$out"; exit 1; \
+	fi; \
+	cat "$$out"; \
+	if grep -q "has the following vulnerable packages" "$$out"; then \
+		echo "Vulnerable packages found"; exit 1; \
+	fi
 
 # CI checks (same as GitHub Actions)
 check: fmt-check lint test-cover-check test-map-check test-scripts build pack playground-smoke audit
