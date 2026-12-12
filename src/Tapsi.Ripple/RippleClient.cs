@@ -145,7 +145,7 @@ public sealed class RippleClient : IDisposable
     /// <summary>Associates a user with the client and tracks a <c>user_identified</c> event.</summary>
     /// <param name="userId">The authenticated user's identifier.</param>
     /// <param name="traits">Profile attributes of the user.</param>
-    public void Identify(string userId, UserTraits? traits = null)
+    public void Identify(string userId, UserTraits traits)
     {
         ArgumentException.ThrowIfNullOrEmpty(userId);
 
@@ -157,7 +157,7 @@ public sealed class RippleClient : IDisposable
             }
         }
 
-        TrackPredefined(PredefinedEvents.UserIdentified, new UserIdentifiedPayload { UserId = userId, Traits = traits ?? new UserTraits() });
+        TrackPredefined(PredefinedEvents.UserIdentified, new UserIdentifiedPayload { UserId = userId, Traits = traits });
     }
 
     /// <summary>Gets the anonymous identifier. It is generated when the client is created and cleared by <see cref="Dispose"/>.</summary>

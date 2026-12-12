@@ -364,7 +364,7 @@ public class ClientTests
     {
         using var h = await InitializedAsync();
 
-        h.Client.Identify("user-1");
+        h.Client.Identify("user-1", new UserTraits());
         h.Client.Dispose();
 
         Assert.Null(h.Client.GetUserId());
@@ -611,7 +611,7 @@ public class ClientTests
         using var h = await InitializedAsync();
 
         h.Client.Dispose();
-        h.Client.Identify("user-1");
+        h.Client.Identify("user-1", new UserTraits());
 
         Assert.Null(h.Client.GetUserId());
     }

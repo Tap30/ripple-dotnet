@@ -208,6 +208,24 @@ public class DispatcherTests
         Assert.Equal(["new"], SentNames(h));
     }
 
+    [Fact]
+    public async Task ZeroTtlDisablesExpiry()
+    {
+        using var h = DispatcherHarness.Create(o =>
+        {
+            o.Size = 100;
+            o.MaxBufferSize = 100;
+            o.EventTtl = TimeSpan.Zero;
+        });
+
+        h.Dispatcher.Enqueue(h.Event("old", h.Time.GetUtcNow().ToUnixTimeMilliseconds() - 10_000));
+        await h.Dispatcher.FlushAsync(TestContext.Current.CancellationToken);
+        await h.Dispatcher.DrainAsync();
+
+        Assert.Equal(["old"], SentNames(h));
+        Assert.Empty(h.Recorder.Drops.Items);
+    }
+
     [RefFact("dispatcher", 16)]
     public async Task DoesNotSendWhenAllEventsExpired()
     {

@@ -222,7 +222,11 @@ internal sealed class Dispatcher : IDisposable
 
         while (TryDequeue(out var next))
         {
-            if (ttl is { } limit && now - next.IssuedAt > (long)limit.TotalMilliseconds)
+            if (
+                ttl is { } limit
+                && limit > TimeSpan.Zero
+                && now - next.IssuedAt > (long)limit.TotalMilliseconds
+            )
             {
                 dropped++;
 
