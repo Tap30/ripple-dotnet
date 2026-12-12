@@ -1,0 +1,14 @@
+[*.cs]
+# Tests use descriptive sentence-style names (DisplayName parity with TS and Kotlin).
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CS1591.severity = none
+# Tests build throwaway fakes and do not need the production analyzers' strictness.
+dotnet_diagnostic.CA1822.severity = none
+dotnet_diagnostic.CA2000.severity = none
+dotnet_diagnostic.CA1812.severity = none
+dotnet_diagnostic.CA1861.severity = none
+dotnet_diagnostic.CA2234.severity = none
+dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1056.severity = none
+dotnet_diagnostic.CA5394.severity = none
+dotnet_diagnostic.CA1515.severity = none
