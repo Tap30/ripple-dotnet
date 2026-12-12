@@ -222,7 +222,7 @@ public class ClientKotlinParityTests
         h.Client.SetMetadata("key", "value");
         h.Client.Track("queued", new Dictionary<string, object?> { ["x"] = 1 });
         await h.DrainAsync();
-        h.Client.Identify("user-1");
+        h.Client.Identify("user-1", new UserTraits());
         h.Client.Dispose();
 
         // The contract (and TypeScript) clear identity on dispose and send nothing; the snapshot persisted when

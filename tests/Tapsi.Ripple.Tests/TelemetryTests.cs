@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Tapsi.Ripple.Adapters;
+using Tapsi.Ripple.Events;
 using Tapsi.Ripple.Telemetry;
 using Tapsi.Ripple.Tests.Fakes;
 using Xunit;
@@ -103,7 +104,7 @@ public class TelemetryTests
 
         h.Http.EnqueueStatus(400);
         h.Client.SetMetadata("service", "checkout");
-        h.Client.Identify("user-9");
+        h.Client.Identify("user-9", new UserTraits());
         await h.DrainAsync();
         h.Client.Dispose();
         await h.DrainAsync();
